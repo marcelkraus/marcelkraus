@@ -9,7 +9,7 @@
         name: 'Marcel Kraus',
         jobTitle: 'Softwareentwickler iOS/Web und Internet-, IT- & 3D-Druck-Dienstleister',
         sameAs: profiles|map(profile => profile.url),
-        brand: brands|map(brand => { '@type': 'Brand', name: brand.name, url: brand.url }),
+        brand: brands|map(brand => {'@type': 'Brand', name: brand.name, url: brand.url}),
     } -%}
     <script type="application/ld+json">{{ person|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}</script>
 {% endblock %}
@@ -23,7 +23,7 @@
 {% block content %}
     <div class="towers">
         {% for brand in brands %}
-            {{ include('partials/_tower.html.twig', { brand: brand }, with_context = false) }}
+            {{ include('partials/_tower.html.twig', {brand: brand}, with_context: false) }}
         {% endfor %}
     </div>
 
@@ -34,12 +34,12 @@
         </header>
         <div class="cells cells-3">
             {% for work in works %}
-                {{ include('partials/_work.html.twig', { work: work }, with_context = false) }}
+                {{ include('partials/_work.html.twig', {work: work}, with_context: false) }}
             {% endfor %}
             <div class="works-closing">
                 <h3 class="text-t3 font-bold">Auch Bedarf an einer App oder einer Website?</h3>
                 <p class="text-muted">Erzählen Sie mir von Ihrem Projekt – ich freue mich auf Ihre Nachricht.</p>
-                {{ include('partials/_link.html.twig', { href: 'https://www.krausgebaut.de/#kontakt', label: 'Nachricht schreiben', to: 'out', class: 'button button-solid' }, with_context = false) }}
+                {{ include('partials/_link.html.twig', {href: 'https://www.krausgebaut.de/#kontakt', label: 'Nachricht schreiben', to: 'out', class: 'button button-solid'}, with_context: false) }}
             </div>
         </div>
     </section>

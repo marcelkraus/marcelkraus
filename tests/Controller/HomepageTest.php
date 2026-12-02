@@ -76,7 +76,7 @@ final class HomepageTest extends WebTestCase
         self::assertNotEmpty($sources);
         foreach ($sources as $source) {
             self::assertStringStartsWith('/images/works/', $source);
-            self::assertFileExists(__DIR__ . '/../../public' . strtok($source, '?'));
+            self::assertFileExists(__DIR__.'/../../public'.strtok($source, '?'));
         }
     }
 
@@ -106,6 +106,6 @@ final class HomepageTest extends WebTestCase
      */
     private static function content(string $name): array
     {
-        return json_decode((string) file_get_contents(__DIR__ . "/../../config/content/{$name}.json"), true, flags: JSON_THROW_ON_ERROR);
+        return json_decode((string) file_get_contents(__DIR__."/../../config/content/{$name}.json"), true, flags: JSON_THROW_ON_ERROR);
     }
 }

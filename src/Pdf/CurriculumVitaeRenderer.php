@@ -44,13 +44,13 @@ final class CurriculumVitaeRenderer
         $document->SetCreator('marcelkraus.de');
         $document->SetHTMLHeader(sprintf(
             '<div style="text-align: right;"><img src="%s" style="width: %s; height: %s;"></div>',
-            $this->projectDir . '/public/images/logo.svg',
+            $this->projectDir.'/public/images/logo.svg',
             self::LOGO_WIDTH_IN_MILLIMETRES,
             self::LOGO_HEIGHT_IN_MILLIMETRES,
         ));
         $document->SetHTMLFooter(
             '<div style="text-align: center; font-family: jetbrainsmono; font-size: 8pt;'
-            . ' color: #737373;">&#8211; {PAGENO} &#8211;</div>'
+            .' color: #737373;">&#8211; {PAGENO} &#8211;</div>'
         );
 
         $document->WriteHTML($this->twig->render('pdf/curriculum-vitae.html.twig', $context));
@@ -73,8 +73,8 @@ final class CurriculumVitaeRenderer
             // Centered in the bottom margin at 287 mm; measured, hence 8.
             'margin_footer' => 8,
             'fontDir' => array_merge($directories, [
-                $this->projectDir . '/public/fonts',
-                $this->projectDir . '/assets/fonts',
+                $this->projectDir.'/public/fonts',
+                $this->projectDir.'/assets/fonts',
             ]),
             'fontdata' => $fonts + [
                 'aller' => ['R' => 'aller_regular.ttf', 'B' => 'aller_bold.ttf'],
@@ -87,7 +87,7 @@ final class CurriculumVitaeRenderer
             'default_font_size' => 9,
             // Off: mPDF would rescale single tables and mix body sizes on one page.
             'shrink_tables_to_fit' => 0,
-            'tempDir' => $this->projectDir . '/var/mpdf',
+            'tempDir' => $this->projectDir.'/var/mpdf',
         ]);
     }
 }

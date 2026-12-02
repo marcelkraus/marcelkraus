@@ -7,7 +7,6 @@ namespace App\Controller;
 use App\Content\ContentRepository;
 use App\Pdf\CurriculumVitaeRenderer;
 use App\Service\GermanDateFormatter;
-use DateTimeImmutable;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -36,7 +35,7 @@ final class DefaultController extends AbstractController
     #[Route('/lebenslauf', name: 'app_curriculum_vitae_pdf', methods: ['GET'])]
     public function curriculumVitaePdf(Request $request): Response
     {
-        $today = new DateTimeImmutable();
+        $today = new \DateTimeImmutable();
 
         $withContact = $request->query->has('kontakt');
 
@@ -60,19 +59,19 @@ final class DefaultController extends AbstractController
             'sections' => [
                 [
                     'title' => 'Berufserfahrung',
-                    'milestones' => $bySection(static fn (?string $marker): bool => $marker === null),
+                    'milestones' => $bySection(static fn (?string $marker): bool => null === $marker),
                 ],
                 [
                     'title' => 'Selbstständigkeit',
-                    'milestones' => $bySection(static fn (?string $marker): bool => $marker !== null && $marker !== 'secondary'),
+                    'milestones' => $bySection(static fn (?string $marker): bool => null !== $marker && 'secondary' !== $marker),
                 ],
                 [
                     'title' => 'Ausbildung',
-                    'milestones' => $bySection(static fn (?string $marker): bool => $marker === 'secondary'),
+                    'milestones' => $bySection(static fn (?string $marker): bool => 'secondary' === $marker),
                 ],
             ],
-            'markerPath' => $this->getParameter('kernel.project_dir') . '/public/images/marker-ink.svg',
-            'qrCodePath' => $this->getParameter('kernel.project_dir') . '/public/images/qr-code.svg',
+            'markerPath' => $this->getParameter('kernel.project_dir').'/public/images/marker-ink.svg',
+            'qrCodePath' => $this->getParameter('kernel.project_dir').'/public/images/qr-code.svg',
             'skills' => $this->content->load('skills'),
             'languages' => 'Englisch (B2)',
         ];
@@ -131,9 +130,9 @@ final class DefaultController extends AbstractController
         $location = $this->generateUrl('app_homepage', [], UrlGeneratorInterface::ABSOLUTE_URL);
 
         $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-            . "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
-            . "    <url>\n        <loc>{$location}</loc>\n        <changefreq>monthly</changefreq>\n    </url>\n"
-            . "</urlset>\n";
+            ."<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+            ."    <url>\n        <loc>{$location}</loc>\n        <changefreq>monthly</changefreq>\n    </url>\n"
+            ."</urlset>\n";
 
         return new Response($xml, Response::HTTP_OK, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }

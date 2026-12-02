@@ -5,6 +5,6 @@
         <h3 class="text-t3 font-bold">{{ work.name }}</h3>
         <p class="lead-in">{{ work.kind }}</p>
         <p class="text-muted">{{ work.description }}</p>
-        {{ include('partials/_link.html.twig', { href: work.url, label: work.urlLabel, to: 'out', class: 'link work-link' }, with_context = false) }}
+        {{ include('partials/_link.html.twig', {href: work.url, label: work.urlLabel, to: 'out', class: 'link work-link'}, with_context: false) }}
     </div>
 </article>

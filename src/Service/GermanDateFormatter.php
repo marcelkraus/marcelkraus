@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use DateTimeImmutable;
-
 /**
  * The project carries no translation component and no intl dependency.
  */
@@ -31,7 +29,7 @@ final class GermanDateFormatter
         12 => 'Dezember',
     ];
 
-    public function dayMonthAndYear(DateTimeImmutable $date): string
+    public function dayMonthAndYear(\DateTimeImmutable $date): string
     {
         return sprintf(
             '%d. %s %s',

@@ -23,8 +23,8 @@ final class ContentRepository
      */
     public function load(string $name): array
     {
-        $path = $this->projectDir . '/config/content/' . $name . '.json';
-        if (is_file($path) === false) {
+        $path = $this->projectDir.'/config/content/'.$name.'.json';
+        if (false === is_file($path)) {
             return [];
         }
 
