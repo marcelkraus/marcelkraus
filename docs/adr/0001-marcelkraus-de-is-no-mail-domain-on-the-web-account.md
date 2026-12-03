@@ -1,0 +1,3 @@
+# marcelkraus.de is no mail domain on the web account
+
+The site runs on the Uberspace account `krswrk` on `nix`, while the MX of `marcelkraus.de` points at a mail-only account on `deimos`. So `marcelkraus.de` is never registered as a mail domain on `krswrk`: registered there while the MX points elsewhere, the MTA treats the domain as local, and mail to `mail@marcelkraus.de` sent from that account lands in a mailbox nobody reads instead of reaching the MX. Sending is unaffected either way, because SPF authorizes every Uberspace host. Moving the mail of `marcelkraus.de` onto `krswrk` reopens this decision.

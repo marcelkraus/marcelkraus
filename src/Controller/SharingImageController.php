@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * Registered in dev alone; see docs/DESIGN.md › SEO / meta.
+ * Registered in dev alone: only bin/render-sharing-image photographs it.
  */
 final class SharingImageController extends AbstractController
 {

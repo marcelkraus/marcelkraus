@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #
-# Renders `public/images/sharing.jpg` from `/sharing-image`. Run it on the Mac
-# with ddev up and commit the image.
+# The page it shoots answers in dev only, so the image is rendered here and committed.
 set -euo pipefail
 
 chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"

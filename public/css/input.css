@@ -1,4 +1,5 @@
-/* source(none): only the templates below may produce utilities. */
+/* source(none): only the templates below may produce utilities. Tailwind reads
+   them as text, so a class assembled in Twig never reaches the build. */
 @import "tailwindcss" source(none);
 @plugin "@tailwindcss/typography";
 @source "../../templates/**/*.html.twig";
@@ -30,12 +31,18 @@
     font-display: swap;
 }
 
+/* Nothing outside the scales: spacing on 8, 16, 24, 48 and 96, type on the four
+   steps t1–t4 and the mono step m1, one breakpoint at 1000 px. The only
+   exceptions are optical—a tower's name and the button's 1.5 px border—and the
+   header's 80 px on every width. No `!important`, and nothing moves. */
 @theme {
     --font-sans: "Aller", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Aller", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
     /* muted measures 6.0:1 on paper. */
+    /* tridents-hanging.svg and tridents-standing.svg carry this value as a
+       literal, since a background image never sees the theme; change them with it. */
     --color-hair: #d9dce1;
     --color-ink: #0f1115;
     --color-line: #e6e8ec;
@@ -55,6 +62,9 @@
     --text-m1: 0.8125rem;
     --text-m1--line-height: 1.6;
 
+    /* The brand colors are fixed values, never recomputed: purple-700 #8200DB,
+       cyan-800 #005F78, orange-600 #F54900. They sit slightly outside sRGB, so every
+       conversion reads them differently; favicon.svg and the marks carry these. */
     --color-accent: var(--color-purple-700);
 
     --color-brand-krausgebaut: var(--color-cyan-800);
@@ -69,7 +79,6 @@
     --edge: --spacing(12);
     --gap: --spacing(12);
     --pad: --spacing(12);
-    /* As high as the header of krausgedruckt. */
     --head: 80px;
 }
 
@@ -261,6 +270,7 @@
         height: 100%;
         object-fit: cover;
         object-position: 50% 22%;
+        /* The photograph stays in color and unmirrored; only the page turns it gray. */
         filter: grayscale(1);
     }
 

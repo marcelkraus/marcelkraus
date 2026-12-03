@@ -105,7 +105,7 @@ final class RoutingTest extends WebTestCase
         $client = static::createClient();
 
         // The legal pages are the ones that show the address.
-        foreach (['/', '/impressum', '/datenschutz'] as $path) {
+        foreach (['/', '/datenschutz', '/impressum'] as $path) {
             $client->request('GET', $path);
             $body = (string) $client->getResponse()->getContent();
 

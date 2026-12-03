@@ -3,8 +3,6 @@
 // Loads every page reached by the site's own links from the homepage at every
 // width from 320 to 1600 pixels and fails on a horizontal overflow, so a layout
 // change is checked across the whole range, not only at a mockup's widths.
-//
-// Usage: bin/check-widths <base URL>
 
 const { chromium } = require('playwright');
 
@@ -52,7 +50,6 @@ async function main() {
     }
 }
 
-// Follows the links of each page, breadth first, staying on the site's origin.
 // What answers with anything but HTML is no page to lay out.
 async function* pages(page, base) {
     const seen = new Set(['/']);

@@ -6,10 +6,6 @@ namespace App\Content;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-/**
- * The one reader of the content files, for the page and the printed document
- * alike. A missing or malformed file reads as an empty list.
- */
 final class ContentRepository
 {
     public function __construct(

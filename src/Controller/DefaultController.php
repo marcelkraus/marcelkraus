@@ -47,7 +47,6 @@ final class DefaultController extends AbstractController
 
         $context = [
             'claim' => ['Nicht nur mit Hut.', 'Mit Köpfchen.'],
-            'profile' => $this->getParameter('app.curriculum_vitae_profile'),
             'contact' => array_values(array_filter([
                 ['label' => 'Datum', 'value' => $this->germanDateFormatter->dayMonthAndYear($today)],
                 ['label' => 'Anschrift', 'value' => 'Bonner Str. 88<br>50374 Erftstadt'],
@@ -56,6 +55,10 @@ final class DefaultController extends AbstractController
                 $withContact ? ['label' => 'E-Mail', 'value' => $this->getParameter('app.contact_email_address')] : null,
                 ['label' => 'Homepage', 'value' => 'www.marcelkraus.de'],
             ])),
+            'languages' => 'Englisch (B2)',
+            'markerPath' => $this->getParameter('kernel.project_dir').'/public/images/marker-ink.svg',
+            'profile' => $this->getParameter('app.curriculum_vitae_profile'),
+            'qrCodePath' => $this->getParameter('kernel.project_dir').'/public/images/qr-code.svg',
             'sections' => [
                 [
                     'title' => 'Berufserfahrung',
@@ -70,10 +73,7 @@ final class DefaultController extends AbstractController
                     'milestones' => $bySection(static fn (?string $marker): bool => 'secondary' === $marker),
                 ],
             ],
-            'markerPath' => $this->getParameter('kernel.project_dir').'/public/images/marker-ink.svg',
-            'qrCodePath' => $this->getParameter('kernel.project_dir').'/public/images/qr-code.svg',
             'skills' => $this->content->load('skills'),
-            'languages' => 'Englisch (B2)',
         ];
 
         $response = new Response($this->curriculumVitaeRenderer->render($context));

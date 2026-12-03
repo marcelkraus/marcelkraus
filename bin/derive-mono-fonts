@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+#
+# mPDF can embed neither a variable font nor Brotli, so the two static
+# instances in assets/fonts/ are derived from the web font after a font update,
+# never edited. The SIL Open Font License of JetBrains Mono permits the
+# derivation.
+
+import tempfile
+from pathlib import Path
+
+from fontTools.ttLib import TTFont
+from fontTools.ttLib.woff2 import decompress
+from fontTools.varLib import instancer
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / 'public/fonts/jetbrains-mono-latin-wght-normal.woff2'
+WEIGHTS = {'bold': 700, 'regular': 400}
+
+with tempfile.TemporaryDirectory() as directory:
+    variable = Path(directory) / 'variable.ttf'
+    decompress(str(SOURCE), str(variable))
+
+    for name, weight in WEIGHTS.items():
+        # Keeps the source's timestamp instead of the time of the run, so a rerun
+        # without a font update changes no byte.
+        font = TTFont(str(variable), recalcTimestamp=False)
+        instancer.instantiateVariableFont(font, {'wght': weight}, inplace=True, updateFontNames=True)
+        font.save(str(ROOT / f'assets/fonts/jetbrains-mono-{name}.ttf'))

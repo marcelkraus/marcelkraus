@@ -3,8 +3,10 @@ twig:
         legal_email_address: '%app.legal_email_address%'
         profiles: '%app.profiles%'
     file_name_pattern: '*.twig'
-    # The marks of the two siblings, see assets/README.md.
     paths:
+        # krausgebaut.svg and krausgedruckt.svg are verbatim copies of the brands'
+        # favicons, inlined so the stylesheet can drop the ground and recolor the
+        # glyph; a changed favicon is copied over again by hand.
         '%kernel.project_dir%/assets/marks': marks
 
 when@test:

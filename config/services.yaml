@@ -1,23 +1,8 @@
 # yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
 
-# This file is the entry point to configure your own services.
-# Files in the packages/ subdirectory configure your dependencies.
-# See also https://symfony.com/doc/current/service_container/import.html
-
-# Put parameters here that don't need to change on each machine where the app is deployed
-# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
     app.contact_email_address: 'mail@marcelkraus.de'
-    # Shown on the legal pages only, so what is harvested there arrives on its own tag.
-    app.legal_email_address: 'mail+legal@marcelkraus.de'
 
-    app.phone_number: '0163 6938184'
-
-    app.profiles:
-        - { label: 'GitHub', url: 'https://github.com/marcelkraus' }
-        - { label: 'LinkedIn', url: 'https://www.linkedin.com/in/kraus-marcel' }
-
-    # The profile of the printed curriculum vitae, one entry per paragraph.
     app.curriculum_vitae_profile:
         - >-
             Ich bin Senior Softwareentwickler mit über zwanzig Jahren
@@ -39,16 +24,20 @@ parameters:
             den Bereichen Internet-, IT- & 3D-Druck-Dienstleistungen sowie der
             Vermietung eines Filmfahrzeugs.
 
-services:
-    # default configuration for services in *this* file
-    _defaults:
-        autowire: true      # Automatically injects dependencies in your services.
-        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+    # Shown on the legal pages only, so what is harvested there arrives on its own tag.
+    app.legal_email_address: 'mail+legal@marcelkraus.de'
 
-    # makes classes in src/ available to be used as services
-    # this creates a service per class whose id is the fully-qualified class name
+    app.phone_number: '0163 6938184'
+
+    app.profiles:
+        - { label: 'GitHub', url: 'https://github.com/marcelkraus' }
+        - { label: 'LinkedIn', url: 'https://www.linkedin.com/in/kraus-marcel' }
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
     App\:
         resource: '../src/'
 
-    # add more service definitions when explicit configuration is needed
-    # please note that last definitions always *replace* previous ones

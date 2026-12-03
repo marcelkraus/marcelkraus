@@ -1,5 +1,5 @@
-{# The eyebrow of a section. The square is an image: mPDF draws no background
-   on a block inside a table cell. #}
+{# The square is an image: mPDF draws no background on a block inside a table
+   cell. #}
 {% macro eyebrow(title, markerPath) %}
     <table cellpadding="0" cellspacing="0">
         <tr>
@@ -19,8 +19,10 @@
     {%- endif -%}
 {% endmacro %}
 {% import _self as parts %}
-{# The printed curriculum vitae. mPDF knows neither flexbox nor grid, so every
-   column is a table cell; grid, scales and colors are in docs/CURRICULUM_VITAE.md. #}
+{# mPDF knows neither flexbox nor grid, so every column is a table cell. Inside
+   a cell mPDF drops block margins and renders an empty spacer only sometimes,
+   so every distance is cell padding or a spacer element; it draws no background
+   and no rule on a block, so every area is an image or a rule of a cell. #}
 <style>
     body { font-family: aller; font-size: 9pt; color: #525252; line-height: 1.45; }
     p { margin: 0; }

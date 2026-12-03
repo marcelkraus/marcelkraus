@@ -1,4 +1,5 @@
-{# Block: more, a line under the claim on the name's column. #}
+{# The sharing image is photographed from this card, so a change here reaches it
+   only by running bin/render-sharing-image again. #}
 {%- set more -%}{% block more %}{% endblock %}{%- endset -%}
 <section class="card cover{% if more|trim is not empty %} cover-has-more{% endif %}" aria-label="Marcel Kraus">
     <span class="cover-face"><img src="{{ asset('images/portrait.jpg') }}" alt="Porträt von Marcel Kraus" width="576" height="720"></span>

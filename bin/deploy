@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 #
-# Rolls the checked-out branch out. Run it on the server, inside the
-# application directory.
 # Without -e a failed `composer install` would be followed by a cache rebuild
 # against half-installed dependencies.
 set -euo pipefail

@@ -1,5 +1,5 @@
-{# Params: brand (an entry of brands.json). The mark is inlined; see
-   assets/README.md. #}
+{# The brand picks its colors in the stylesheet through
+   data-brand, since Tailwind never sees a class assembled here. #}
 <article class="tower" data-brand="{{ brand.colorToken }}">
     <span class="tower-mark" aria-hidden="true">{{ source('@marks/' ~ brand.mark) }}</span>
     <h2 class="tower-name">{{ brand.name }}</h2>

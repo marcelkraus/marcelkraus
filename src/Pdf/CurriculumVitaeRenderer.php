@@ -12,8 +12,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Twig\Environment;
 
 /**
- * Renders the printed curriculum vitae; nothing outside this class knows mPDF.
- * The geometry and the fonts are in docs/CURRICULUM_VITAE.md.
+ * Nothing outside this class knows mPDF.
  */
 final class CurriculumVitaeRenderer
 {
@@ -64,27 +63,27 @@ final class CurriculumVitaeRenderer
         $fonts = (new FontVariables())->getDefaults()['fontdata'];
 
         return new Mpdf([
-            'format' => 'A4',
-            'margin_top' => self::MARGIN_TOP_IN_MILLIMETRES,
-            'margin_header' => self::MARGIN_HEADER_IN_MILLIMETRES,
-            'margin_left' => self::MARGIN_SIDE_IN_MILLIMETRES,
-            'margin_right' => self::MARGIN_SIDE_IN_MILLIMETRES,
-            'margin_bottom' => self::MARGIN_BOTTOM_IN_MILLIMETRES,
-            // Centered in the bottom margin at 287 mm; measured, hence 8.
-            'margin_footer' => 8,
+            'default_font' => 'aller',
+            'default_font_size' => 9,
+            'fontdata' => $fonts + [
+                'aller' => ['B' => 'aller_bold.ttf', 'R' => 'aller_regular.ttf'],
+                'jetbrainsmono' => [
+                    'B' => 'jetbrains-mono-bold.ttf',
+                    'R' => 'jetbrains-mono-regular.ttf',
+                ],
+            ],
             'fontDir' => array_merge($directories, [
                 $this->projectDir.'/public/fonts',
                 $this->projectDir.'/assets/fonts',
             ]),
-            'fontdata' => $fonts + [
-                'aller' => ['R' => 'aller_regular.ttf', 'B' => 'aller_bold.ttf'],
-                'jetbrainsmono' => [
-                    'R' => 'jetbrains-mono-regular.ttf',
-                    'B' => 'jetbrains-mono-bold.ttf',
-                ],
-            ],
-            'default_font' => 'aller',
-            'default_font_size' => 9,
+            'format' => 'A4',
+            'margin_bottom' => self::MARGIN_BOTTOM_IN_MILLIMETRES,
+            // Centered in the bottom margin at 287 mm; measured, hence 8.
+            'margin_footer' => 8,
+            'margin_header' => self::MARGIN_HEADER_IN_MILLIMETRES,
+            'margin_left' => self::MARGIN_SIDE_IN_MILLIMETRES,
+            'margin_right' => self::MARGIN_SIDE_IN_MILLIMETRES,
+            'margin_top' => self::MARGIN_TOP_IN_MILLIMETRES,
             // Off: mPDF would rescale single tables and mix body sizes on one page.
             'shrink_tables_to_fit' => 0,
             'tempDir' => $this->projectDir.'/var/mpdf',

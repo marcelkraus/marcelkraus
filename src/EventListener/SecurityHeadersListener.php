@@ -8,6 +8,10 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
+// The upper of two header layers, the one a test can hold; public/.htaccess sets
+// the same headers for the static files that never reach the kernel. No
+// Content-Security-Policy: every script is inline, and a policy with
+// unsafe-inline is one in name only.
 #[AsEventListener(event: KernelEvents::RESPONSE)]
 final class SecurityHeadersListener
 {
@@ -18,8 +22,8 @@ final class SecurityHeadersListener
         }
 
         $headers = $event->getResponse()->headers;
-        $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('X-Frame-Options', 'DENY');
 
         // Over plain HTTP a browser ignores it, so it is not sent there.
